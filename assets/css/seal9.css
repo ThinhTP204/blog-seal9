@@ -1,0 +1,80 @@
+/*
+ * SEAL9 colors on the atlas design: the same layout and components, the palette of seal9.net.
+ * Light is the default. Primary actions are orange (#f26f21); selection, links, progress and
+ * highlights are sky (#0ea5e9, a deeper step where it is text). Decorations use two sky ramps
+ * (--sky-*, --sea-*); the pastel tones of the lesson stage's own objects are left as they are.
+ */
+:root {
+  --font-vn: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --seal-orange: #f26f21; --seal-orange-600: #dc5f15;
+  --seal-sky: #0ea5e9; --seal-sky-600: #0284c7; --seal-sky-700: #0369a1; --seal-navy: #0c2a4a;
+  --sky-t: #e0f2fe; --sky-l: #bae6fd; --sky-r: #7dd3fc;
+  --sea-t: #bae6fd; --sea-l: #7dd3fc; --sea-r: #38bdf8;
+  --ink: #0f172a; --ink-2: #475569; --muted-2: #64748b;
+  --line: #e5e7eb; --line-strong: #d1d5db; --raised: #fff; --paper-2: #f9fafb;
+  --blue-500: #0ea5e9; --blue-600: #0369a1; --blue-soft: #e0f2fe; --blue-line: #7dd3fc;
+  --background: #f9fafb; --card: #fff; --popover: #fff;
+  --primary: var(--seal-orange); --primary-foreground: #fff;
+  --secondary: #f1f5f9; --muted: #f1f5f9; --accent: #e0f2fe; --accent-foreground: #0369a1;
+  --ring: var(--seal-sky); --focus: var(--seal-sky); --ember: var(--seal-sky); --ember-soft: #e0f2fe;
+  --stage: #fbfdff; --stage-dot: #d9ecf8;
+  --floor-t: #f1f5f9; --floor-l: #e2e8f0; --floor-r: #cbd5e1; --floor-grid: #e2e8f0; --floor-edge: #cbd5e1;
+  --outline: rgb(15 23 42 / 55%);
+  --tag-info-ink: #0369a1;
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 5%), 0 12px 32px -18px rgb(15 23 42 / 18%);
+  --sidebar-primary: var(--seal-sky); --sidebar-accent: #e0f2fe; --sidebar-ring: var(--seal-sky); --chart-1: var(--seal-sky);
+}
+html[lang] { --font-vn: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif; }
+.dark {
+  --sky-t: #164a6e; --sky-l: #113a58; --sky-r: #0c2f4a;
+  --sea-t: #1f5f8b; --sea-l: #174a6e; --sea-r: #0f3a5a;
+  --ink: #f8fafc; --ink-2: #cbd5e1; --muted-2: #94a3b8;
+  --line: #263043; --line-strong: #334155; --raised: #1e293b; --paper-2: #16213a;
+  --blue-500: #0ea5e9; --blue-600: #38bdf8; --blue-soft: #0f2c47; --blue-line: #1e4e74;
+  --background: #0f172a; --card: #172036; --popover: #172036;
+  --primary-foreground: #fff; --secondary: #1e293b; --muted: #1e293b; --accent: #0f2c47; --accent-foreground: #bae6fd;
+  --stage: #0d1729; --stage-dot: #1b2b45;
+  --floor-t: #15223a; --floor-l: #111c31; --floor-r: #0d1628; --floor-grid: #1d2c47; --floor-edge: #273a59;
+  --outline: rgb(2 6 23 / 70%); --focus: #38bdf8; --tag-info-ink: #bae6fd;
+  --shadow-card: 0 0 0 1px rgb(255 255 255 / 4%);
+}
+
+/* primary actions: orange */
+.btn-primary, .dark .btn-primary { background: var(--seal-orange); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--seal-orange-600); }
+.btn-primary.shadow-\[0_10px_30px_-8px_rgb\(37_99_235\/70\%\)\] { box-shadow: 0 10px 30px -8px rgb(242 111 33 / 60%); }
+.is-cta, .dark .is-cta { background: var(--seal-orange) !important; color: #fff !important; box-shadow: 0 6px 16px -6px rgb(242 111 33 / 70%) !important; }
+.btn-outline:hover:not(:disabled), .tool:hover { border-color: rgb(242 111 33 / 40%); }
+
+/* selection: sky, deep enough for white text */
+.seg-nav__pill, .cat-nav__pill { background: linear-gradient(to bottom right, var(--seal-sky-700), var(--seal-sky-600)); box-shadow: 0 6px 16px -8px rgb(14 165 233 / 70%), inset 0 1px 0 #ffffff33; }
+.seg-nav__link.is-on, .cat-nav__chip.is-on, .dark .cat-nav__chip.is-on { color: #fff; }
+html:not(.dark) .text-\[var\(--blue-500\)\] { color: var(--seal-sky-700); }
+html:not(.dark) .bg-\[var\(--blue-500\)\].text-white { background: var(--seal-sky-700); }
+.dark .bg-\[var\(--blue-500\)\].text-white { color: #0f172a; }
+.prose-lesson .term { border-bottom-color: var(--seal-sky); }
+
+/* surfaces */
+.site-header:after { background: linear-gradient(90deg, transparent, var(--seal-orange), var(--seal-sky), transparent); }
+.site-header.is-scrolled { box-shadow: 0 10px 30px -22px rgb(15 23 42 / 45%); }
+.track-hero__bg { background: radial-gradient(60% 80% at 82% 40%, color-mix(in oklab, var(--tone-t) 70%, transparent), transparent 70%), linear-gradient(to bottom right, #f0f9ff, #f9fafb, #e0f2fe); }
+.dark .track-hero__bg { background: radial-gradient(60% 80% at 82% 40%, color-mix(in oklab, var(--tone-t) 55%, transparent), transparent 70%), linear-gradient(to bottom right, #0c2a4a, #0f172a 60%, #0f172a); }
+.ink-underline { background: linear-gradient(transparent 62%, rgb(242 111 33 / 24%) 62%, rgb(242 111 33 / 24%) 92%, transparent 92%); background-repeat: no-repeat; }
+.course-cloud__tile:hover { border-color: rgb(14 165 233 / 40%); box-shadow: 0 20px 40px -18px rgb(14 165 233 / 55%); }
+.course-cloud__label { background: #0f172a; }
+.search-btn:hover { border-color: rgb(14 165 233 / 40%); box-shadow: 0 0 0 4px rgb(14 165 233 / 10%); }
+.theme-btn:hover { border-color: rgb(14 165 233 / 40%); }
+.site-footer { background: linear-gradient(180deg, var(--background), #e0f2fe); }
+.dark .site-footer { background: linear-gradient(180deg, var(--background), var(--seal-navy)); }
+.site-footer__word { -webkit-text-stroke-color: rgb(14 165 233 / 45%); background-image: linear-gradient(100deg, transparent 35%, rgb(14 165 233 / 40%) 50%, transparent 65%); }
+.bar > span { background: var(--seal-sky); }
+
+/* lesson player */
+.bg-\[\#0f1a28\]\/94 { background: rgb(15 23 42 / 94%); }
+.bg-\[\#13202f\] { background: #0f172a; }
+.callout--insight, .callout--azure { background: #f0f9ff; border-color: var(--seal-sky); }
+.callout--tip { background: #f0f9ff; border-color: var(--seal-sky-700); }
+.callout--warn { background: #fff4ed; border-color: var(--seal-orange); }
+.dark .callout--insight, .dark .callout--azure, .dark .callout--tip { background: #0f2c47; }
+.dark .callout--warn { background: #3a2216; }
+.dark .seg-nav__link.is-on { color: #fff; }

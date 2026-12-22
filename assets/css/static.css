@@ -1,0 +1,31 @@
+/* Pieces the static site draws itself (atlas uses React UI kits for these): the SEAL9 brand,
+   the lesson finder (⌘K), the course drawer on lesson pages, the course picker menu. */
+.seal9-mark { display: inline-grid; flex: none; place-items: center; border-radius: 8px; box-shadow: 0 6px 14px -8px rgb(14 165 233 / 70%); transition: transform .3s cubic-bezier(.3, 1.6, .5, 1); }
+.seal9-mark svg { display: block; width: 100%; height: 100%; }
+.brand:hover .seal9-mark { transform: rotate(-6deg) scale(1.05); }
+.seal9-word { font-weight: 800; letter-spacing: -0.02em; line-height: 1; color: var(--ink); }
+.seal9-word__nine { color: #0ea5e9; }
+
+.sd { position: fixed; inset: 0; z-index: 60; }
+.sd__scrim { position: absolute; inset: 0; background: rgb(15 23 42 / 28%); opacity: 0; transition: opacity .15s; }
+.sd__box { position: absolute; top: 18vh; left: 50%; width: min(560px, calc(100% - 24px)); transform: translate(-50%, 6px) scale(.98); opacity: 0; transition: opacity .15s, transform .15s; overflow: hidden; border-radius: 14px; background: var(--popover); color: var(--ink); box-shadow: 0 24px 60px -20px rgb(15 23 42 / 45%), 0 0 0 1px var(--line); }
+.sd.is-open .sd__scrim { opacity: 1; }
+.sd.is-open .sd__box { opacity: 1; transform: translate(-50%, 0) scale(1); }
+.sd__field { display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 14px; border-bottom: 1px solid var(--line); }
+.sd__field input { flex: 1; min-width: 0; height: 100%; border: 0; outline: none; background: transparent; color: var(--ink); font: inherit; font-size: 15px; }
+.sd__list { max-height: min(420px, 60vh); overflow-y: auto; padding: 6px; }
+.sd__item { display: flex; align-items: flex-start; gap: 12px; padding: 8px 10px; border-radius: 9px; font-size: 14px; color: var(--ink); }
+.sd__item.is-sel { background: var(--muted); }
+.sd__empty { padding: 24px 0; text-align: center; font-size: 14px; color: var(--muted-foreground); }
+
+.toc-sheet { position: fixed; inset: 0; z-index: 60; pointer-events: none; }
+.toc-sheet__scrim { position: absolute; inset: 0; background: rgb(15 23 42 / 30%); opacity: 0; transition: opacity .2s; }
+.toc-sheet__panel { position: absolute; inset: 0 auto 0 0; width: min(340px, 88vw); background: var(--background); border-right: 1px solid var(--line); box-shadow: 0 0 60px rgb(0 0 0 / 25%); transform: translateX(-102%); transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
+.toc-sheet.is-open { pointer-events: auto; }
+.toc-sheet.is-open .toc-sheet__scrim { opacity: 1; }
+.toc-sheet.is-open .toc-sheet__panel { transform: none; }
+.toc-sheet__x { position: absolute; top: 12px; right: 12px; z-index: 2; }
+
+.tree-menu { position: absolute; top: calc(100% - 6px); left: 16px; right: 16px; z-index: 20; max-height: 60vh; overflow-y: auto; padding: 4px; border-radius: 12px; background: var(--popover); box-shadow: 0 18px 40px -18px rgb(15 23 42 / 40%), 0 0 0 1px var(--line); }
+.tree-menu__item { display: flex; width: 100%; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 8px; font-size: 14px; text-align: left; color: var(--ink); }
+.tree-menu__item:hover { background: var(--muted); }
